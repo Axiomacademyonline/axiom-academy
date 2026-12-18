@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1F4B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Axiom Academy | Portal</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%230B1F4B' stroke='%23FFD500' stroke-width='6'/%3E%3Cpath d='M30 72 50 26 70 72M39 56h22' fill='none' stroke='%23FFD500' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://script.google.com"><link rel="preconnect" href="https://script.googleusercontent.com">
+<style>
+:root{--n:#0B1F4B;--n2:#14306E;--g:#FFD500;--b:#0072B2;--bg:#F4F7FF;--m:#4A5A85;--ok:#007A55;--bad:#B3261E;--r:18px}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}
+body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--n);background:var(--bg);-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}a{color:inherit}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:920px;margin:auto;padding:0 18px}.sub{color:var(--m)}h2{font-size:1.45rem;line-height:1.25}h3{margin:26px 0 10px;font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border:0;border-radius:14px;font-weight:600;font-size:1rem;font-family:inherit;background:var(--n);color:#fff;cursor:pointer;text-decoration:none;transition:transform .08s,opacity .2s}
+.btn:active{transform:scale(.98)}.btn.g{background:var(--g);color:var(--n)}.btn.o{background:#fff;color:var(--n);border:2px solid #c9d4f0}.btn.sm{min-height:40px;padding:0 16px;font-size:.92rem}.btn.w{width:100%}.btn[disabled]{opacity:.8;cursor:progress}
+.sp{display:none;width:18px;height:18px;border-radius:50%;border:3px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}.busy .sp{display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.eye:focus-visible,.tabs button:focus-visible,.ib:focus-visible,a:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 6px}
+input,select,textarea{width:100%;min-height:48px;padding:10px 14px;font:inherit;border:2px solid #c9d4f0;border-radius:12px;background:#fff;color:var(--n)}
+.pw{position:relative}.pw input{padding-right:52px}.eye{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:var(--m);display:grid;place-items:center;cursor:pointer;border-radius:10px}
+.msg{min-height:1.4em;margin-top:10px;font-weight:600;font-size:.94rem}.err{color:var(--bad)}.ok{color:var(--ok)}
+.bn{background:var(--g);text-align:center;padding:8px 16px;font-weight:600;font-size:.92rem}
+/* login */
+.lg{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px 16px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(900px 420px at 85% -10%,#1f4aa8 0,transparent 60%),linear-gradient(160deg,#0B1F4B,#0f2a66)}
+.lgc{width:100%;max-width:400px;background:#fff;border-radius:24px;padding:30px 24px 22px;box-shadow:0 24px 60px #0006;text-align:center}
+.lgc form{text-align:left;margin-top:14px}.logo{width:64px;height:64px;margin-bottom:8px}.lgc h1{font-size:1.55rem;line-height:1.2}
+.help{margin-top:16px;font-size:.92rem;color:var(--m);text-align:center}.help a{font-weight:700;color:var(--n)}
+.wab{background:#25D366;color:#06361b;width:100%;max-width:400px}.foot{color:#9fb3e6;font-size:.82rem;text-align:center}.foot a{color:#c9d6ff}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px #0005}.fab .i{width:28px;height:28px}
+/* app */
+.top{position:sticky;top:0;z-index:20;background:var(--n);color:#fff;padding-top:env(safe-area-inset-top)}.row{display:flex;align-items:center;gap:10px;height:60px}.row .logo{width:36px;height:36px;margin:0}.row b{font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.grow{flex:1}
+.ib{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;height:40px;min-width:40px;padding:0 10px;border:0;border-radius:12px;background:#ffffff1f;color:#fff;font-weight:600;font-size:.88rem;font-family:inherit;cursor:pointer;text-decoration:none;justify-content:center}.ib:active{background:#ffffff40}
+.spin .i{animation:spin .8s linear infinite}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 18px;max-width:920px;margin:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{display:flex;align-items:center;gap:8px;border:0;background:#fff;border-radius:99px;padding:0 16px;height:42px;font-weight:600;font-size:.9rem;font-family:inherit;color:var(--n);white-space:nowrap;cursor:pointer;box-shadow:0 2px 8px #0b1f4b14}.tabs button.on{background:var(--n);color:#fff}.tabs .i{width:19px;height:19px}
+main{padding:6px 18px 120px}
+@media(max-width:760px){.tabs{position:fixed;bottom:0;left:0;right:0;max-width:none;margin:0;background:#fff;padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:0;box-shadow:0 -4px 18px #0b1f4b24;z-index:25}
+.tabs button{flex:0 0 auto;min-width:64px;flex-direction:column;gap:2px;height:54px;padding:0 8px;border-radius:12px;background:none;box-shadow:none;font-size:.68rem;color:var(--m)}.tabs button.on{background:#e8eefc;color:var(--n)}.ib.out span{display:none}}
+.card{background:#fff;border-radius:var(--r);padding:20px;box-shadow:0 6px 24px #0b1f4b12}.next{background:linear-gradient(135deg,#0B1F4B,#14306E);color:#fff}.next small{color:var(--g);font-weight:700;letter-spacing:.04em}.next h3{margin:4px 0}.next p{color:#dce6ff}
+.list{display:grid;gap:10px}.it{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 3px 12px #0b1f4b0d}.it p{color:var(--m);font-size:.95rem;margin-top:2px}.it small,.card small{color:var(--m)}
+.pill{display:inline-block;border-radius:99px;padding:2px 12px;font-size:.78rem;font-weight:700;background:#e3ebff}.pill.Paid,.pill.Present{background:#d4f3e6;color:var(--ok)}.pill.Unpaid,.pill.Overdue,.pill.Absent{background:#ffe0dd;color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}.stats .card b{font-size:1.8rem;display:block}
+.tool{display:grid;gap:10px;margin-bottom:12px}.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:8px}
+.sk{border-radius:12px;background:linear-gradient(90deg,#e4eaf8 25%,#f1f5fd 50%,#e4eaf8 75%);background-size:200% 100%;animation:sh 1.2s infinite;margin:14px 0}@keyframes sh{to{background-position:-200% 0}}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--n);color:#fff;padding:12px 20px;border-radius:99px;font-weight:600;font-size:.92rem;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.toast.bad{background:var(--bad)}
+dialog{border:0;border-radius:20px;padding:26px;max-width:480px;width:90%;color:var(--n)}dialog::backdrop{background:#0b1f4b99}
+@media print{body *{visibility:hidden}#rc,#rc *{visibility:visible}#rc{position:absolute;left:0;top:0;width:100%;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#0B1F4B" stroke="#FFD500" stroke-width="6"/><ellipse cx="50" cy="50" rx="40" ry="14" transform="rotate(-25 50 50)" fill="none" stroke="#3DC8FF" stroke-width="3"/><path d="M30 72 50 26 70 72M39 56h22" fill="none" stroke="#FFD500" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></symbol>
+<symbol id="i-lessons" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+<symbol id="i-results" viewBox="0 0 24 24"><path d="M9 11l3 3 7-7"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></symbol>
+<symbol id="i-learn" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></symbol>
+<symbol id="i-fees" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+<symbol id="i-mark" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M17 4.5a3.5 3.5 0 0 1 0 7M22 20c0-2.6-1.5-4.6-4-5.5"/></symbol>
+<symbol id="i-admin" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-account" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.2c.2 2.6 3 5.2 5.6 5.6l1.2-1.2-1.8-1-.9.7c-.9-.4-1.9-1.4-2.3-2.3l.7-.9-1-1.8z"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></symbol>
+</defs></svg>
+<noscript><p style="padding:24px">Please turn on JavaScript to use the portal.</p></noscript>
+
+<section id="lg" class="lg" aria-labelledby="ttl">
+ <div class="bn" hidden style="position:fixed;top:0;left:0;right:0"></div>
+ <div class="lgc">
+  <svg class="logo" aria-hidden="true"><use href="#logo"/></svg>
+  <h1 id="ttl" class="sn">Axiom Academy</h1>
+  <p class="sub">Student, parent and tutor portal</p>
+  <form id="lf" novalidate>
+   <label for="li">Your ID</label>
+   <input id="li" name="username" autocomplete="username" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="For example S001" enterkeyhint="next">
+   <label for="lp">Password</label>
+   <div class="pw"><input id="lp" name="password" type="password" autocomplete="current-password" placeholder="Your password" enterkeyhint="go"><button type="button" class="eye" aria-label="Show password" aria-pressed="false"><svg class="i"><use href="#i-eye"/></svg></button></div>
+   <div id="le" class="msg err" role="alert" aria-live="polite"></div>
+   <button id="lb" class="btn g w" style="margin-top:6px"><span class="sp" aria-hidden="true"></span><span class="bt">Sign in</span></button>
+  </form>
+  <p class="help">Forgot your password or ID? <a class="wa" data-m="help" target="_blank" rel="noopener">Message us on WhatsApp</a></p>
+ </div>
+ <a class="btn wab wa" data-m="enq" target="_blank" rel="noopener"><svg class="i"><use href="#i-wa"/></svg>Enquiries? Chat on WhatsApp</a>
+ <p class="foot">&copy; <span class="sn">Axiom Academy</span><span id="pvw" hidden> &middot; <a href="#" id="pv">Privacy</a></span></p>
+</section>
+<a id="fab" class="fab wa" data-m="enq" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" hidden><svg class="i"><use href="#i-wa"/></svg></a>
+
+<div id="app" hidden>
+ <div class="bn" hidden></div>
+ <header class="top"><div class="wrap row"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><b class="sn">Axiom Academy</b><span class="grow"></span>
+  <a class="ib wa" data-m="help" target="_blank" rel="noopener" aria-label="Help on WhatsApp"><svg class="i"><use href="#i-wa"/></svg></a>
+  <button class="ib" id="rf" aria-label="Refresh"><svg class="i"><use href="#i-refresh"/></svg></button>
+  <button class="ib out" id="lo"><svg class="i"><use href="#i-out"/></svg><span>Log out</span></button></div></header>
+ <nav class="tabs" id="tb" aria-label="Portal sections"></nav>
+ <main id="mv" class="wrap"></main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="pd"><p id="ptx" style="white-space:pre-line"></p><br><button class="btn sm" onclick="this.closest('dialog').close()">Close</button></dialog>
+
+<script src="config.js"></script>
+<script>
+"use strict";
+const API=window.API_URL||"";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https?:\/\//i.test(u)?esc(u):"#";
+const mk=o=>({get(k){try{return o.getItem(k)}catch(e){return null}},set(k,v){try{o.setItem(k,v)}catch(e){}},del(k){try{o.removeItem(k)}catch(e){}}});
+const store=mk(window.localStorage),sess=mk(window.sessionStorage);
+/* settings: show instantly from cache, refresh quietly in the background */
+let S={name:"Axiom Academy",wa:"2349126259221",cfg:{}};
+try{const c=JSON.parse(store.get("axs")||"null");if(c&&c.name)S=Object.assign(S,c)}catch(e){}
+const on=k=>String((S.cfg||{})[k]??"yes").toLowerCase()!=="no";
+const waLink=m=>"https://wa.me/"+String(S.wa).replace(/\D/g,"")+"?text="+encodeURIComponent(m);
+function paintS(){
+ document.title=S.name+" | Portal";$$(".sn").forEach(e=>e.textContent=S.name);
+ $$("a.wa").forEach(a=>a.href=waLink("Hello "+S.name+(a.dataset.m==="help"?", I need help with my portal.":", I would like to make an enquiry.")));
+ const b=(S.cfg||{}).Banner||"";$$(".bn").forEach(e=>{e.hidden=!b;e.textContent=b});
+ $("#pvw").hidden=!(S.cfg||{}).PrivacyText;
+ const R=document.documentElement.style,hx=/^#[0-9a-f]{6}$/i;
+ if(hx.test((S.cfg||{}).PrimaryColor||""))R.setProperty("--n",S.cfg.PrimaryColor);if(hx.test((S.cfg||{}).AccentColor||""))R.setProperty("--g",S.cfg.AccentColor)}
+/* network */
+let T=sess.get("t"),P=null,tab="home";
+async function call(a,d={},ms=30000){
+ if(!API||API.includes("PASTE"))return{ok:false,msg:"The portal is not connected yet. Please message us on WhatsApp."};
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+ try{const r=await fetch(API,{method:"POST",body:JSON.stringify({a,...d}),signal:c.signal});const j=await r.json();if(j&&j.expired&&T&&a!=="login")out("Your session ended. Please sign in again.");return j}
+ catch(e){return{ok:false,net:true,msg:"Can't reach the server. Please check your internet and try again."}}
+ finally{clearTimeout(t)}}
+function busy(b,on,txt){if(!b)return;b.disabled=on;b.classList.toggle("busy",on);const t=b.querySelector(".bt");if(t){if(on){b.dataset.t=t.textContent;t.textContent=txt||"Please wait…"}else if(b.dataset.t)t.textContent=b.dataset.t}}
+let tt;function toast(m,bad){const e=$("#toast");e.textContent=m;e.className="toast show"+(bad?" bad":"");clearTimeout(tt);tt=setTimeout(()=>e.className="toast",3400)}
+/* password eye */
+document.addEventListener("click",e=>{const b=e.target.closest(".eye");if(!b)return;const i=b.parentElement.querySelector("input"),show=i.type==="password";i.type=show?"text":"password";b.setAttribute("aria-pressed",show);b.setAttribute("aria-label",show?"Hide password":"Show password");b.querySelector("use").setAttribute("href",show?"#i-eyeoff":"#i-eye");i.focus()});
+const pwf=(id,lab,ac)=>`<label for="${id}">${lab}</label><div class="pw"><input id="${id}" type="password" autocomplete="${ac}" required><button type="button" class="eye" aria-label="Show password" aria-pressed="false"><svg class="i"><use href="#i-eye"/></svg></button></div>`;
+/* views switching */
+function showView(v){$("#lg").hidden=v!=="lg";$("#app").hidden=v!=="app";$("#fab").hidden=v!=="lg";scrollTo(0,0)}
+const skeleton=()=>'<div class="sk" style="width:50%;height:28px"></div><div class="sk" style="height:120px"></div><div class="sk" style="width:70%;height:22px"></div><div class="sk" style="height:84px"></div><div class="sk" style="height:84px"></div>';
+/* login */
+$("#li").value=store.get("axid")||"";
+$("#lf").addEventListener("submit",async e=>{e.preventDefault();const id=$("#li").value.trim(),pw=$("#lp").value,er=$("#le");er.textContent="";
+ if(!id){er.textContent="Please type your ID.";$("#li").focus();return}if(!pw){er.textContent="Please type your password.";$("#lp").focus();return}
+ const b=$("#lb");busy(b,true,"Signing in…");const r=await call("login",{id,pw});busy(b,false);
+ if(!r.ok){er.textContent=r.msg||"Could not sign in.";return}
+ store.set("axid",id);T=r.t;sess.set("t",T);sess.del("pc");$("#lp").value="";startApp(true)});
+async function startApp(fresh){
+ showView("app");let c=null;try{c=JSON.parse(sess.get("pc")||"null")}catch(e){}
+ if(c&&c.ok&&!fresh){P=c;go(tab)}else{P=null;$("#tb").innerHTML="";$("#mv").innerHTML=skeleton()}
+ const r=await call("me",{t:T});
+ if(r.ok){P=r;sess.set("pc",JSON.stringify(r));go(tab)}
+ else if(r.expired){}
+ else if(!P)$("#mv").innerHTML=`<div class="card" style="margin-top:20px"><h3 style="margin-top:0">We could not load your portal</h3><p class="sub" style="margin:6px 0 14px">${esc(r.msg||"Please try again.")}</p><button class="btn g" id="retry"><span class="sp"></span><span class="bt">Try again</span></button></div>`;
+ else toast("Could not refresh. Showing saved data.",true)}
+document.addEventListener("click",e=>{const b=e.target.closest("#retry");if(b){busy(b,true,"Loading…");startApp(true)}});
+async function reload(){const b=$("#rf");if(b.classList.contains("spin"))return;b.classList.add("spin");const r=await call("me",{t:T});b.classList.remove("spin");if(r.ok){P=r;sess.set("pc",JSON.stringify(r));go(tab,true);toast("Up to date")}else if(!r.expired)toast(r.msg,true)}
+function out(msg){if(T&&!msg)call("logout",{t:T});T=null;P=null;sess.del("t");sess.del("pc");tab="home";showView("lg");$("#le").textContent=msg||"";$("#li").value=store.get("axid")||"";$("#lp").value=""}
+$("#rf").onclick=reload;$("#lo").onclick=()=>out();
+let hid=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)hid=Date.now();else if(T&&P&&Date.now()-hid>300000)reload()});
+$("#pv").onclick=e=>{e.preventDefault();$("#ptx").textContent=(S.cfg||{}).PrivacyText||"";$("#pd").showModal()};
+/* tabs and views */
+const TB={home:"Home",lessons:"Lessons",results:"Results",learn:"Learning",fees:"Fees",mark:"Mark",people:"Students",admin:"Admin",account:"Account"};
+const tabs=()=>{const r=P.user.role,s=r=="staff"||r=="admin";return["home","lessons",...(on("ShowResults")?["results"]:[]),"learn",...(r=="parent"&&on("ShowFees")?["fees"]:[]),...(s?["mark","people"]:[]),...(r=="admin"?["admin"]:[]),"account"]};
+function go(t,keep){if(!P)return;if(!tabs().includes(t)&&t!=="report")t="home";tab=t;
+ $("#tb").innerHTML=tabs().map(k=>`<button class="${k==t||(t=="report"&&k=="results")?"on":""}" onclick="go('${k}')"><svg class="i"><use href="#i-${k}"/></svg><span>${TB[k]}</span></button>`).join("");
+ $("#mv").innerHTML=V[t]();paintS();if(!keep)scrollTo(0,0)}
+const fmt=s=>s.utc?new Date(s.utc).toLocaleString([],{weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):s.date+" "+s.time;
+const join=s=>s.link?`<a class="btn g sm" style="margin-top:10px" href="${safe(s.link)}" target="_blank" rel="noopener">Join lesson</a>`:"";
+const list=(a,e)=>a.length?`<div class="list">${a.map(i=>`<div class="it">${i}</div>`).join("")}</div>`:`<p class="sub">${e}</p>`;
+let RS="",RT="",MA="",AT="";
+const gr=p=>(P.gs.find(x=>p>=x.m)||{}).g||"";
+const avg=a=>{const v=a.filter(r=>r.pct!==null&&["Marked","Late"].includes(r.st)),w=v.reduce((s,r)=>s+r.w,0);return w?Math.round(v.reduce((s,r)=>s+r.pct*r.w,0)/w*10)/10:null};
+const rline=r=>`<b>${esc(r.title)}</b> <span class="pill">${esc(r.type)}</span> ${r.st=="Marked"||r.st=="Late"?"":`<span class="pill Absent">${esc(r.st)}</span>`}<p style="font-size:1.1rem;color:var(--n)"><b>${r.marks!==""?esc(r.marks)+(r.max?" / "+esc(r.max):""):""}</b>${r.pct!==null?" · "+r.pct+"%":""}${r.grade?" · Grade <b>"+esc(r.grade)+"</b>":""}</p>${r.fb?`<p>Feedback: ${esc(r.fb)}</p>`:""}<small>${esc(r.subject)}${r.term?" · "+esc(r.term):""} · ${esc(r.name)}</small>`;
+const todo=()=>P.todo.length?`<h3>To do</h3>`+list(P.todo.slice(0,6).map(t=>`<b>${esc(t.title)}</b> <span class="pill">${esc(t.type)}</span><p>${esc(t.subject)}${t.due?" · due "+esc(t.due):""}</p>${t.ins?`<p>${esc(t.ins)}</p>`:""}${t.link?`<a class="btn g sm" style="margin-top:8px" href="${safe(t.link)}" target="_blank" rel="noopener">Open</a>`:""}`),""):"";
+const greet=()=>{const h=new Date().getHours();return h<12?"Good morning":h<18?"Good afternoon":"Good evening"};
+async function refresh(){const r=await call("me",{t:T});if(r.ok){P=r;sess.set("pc",JSON.stringify(r))}}
+async function saveM(b){const rows={};$$("[data-k]").forEach(e=>{(rows[e.dataset.s]=rows[e.dataset.s]||{sid:e.dataset.s})[e.dataset.k]=e.value});const m=$("#sm");m.textContent="";busy(b,true,"Saving…");const r=await call("save",{t:T,kind:"marks",id:MA,rows:Object.values(rows)});busy(b,false);
+ m.className="msg"+(r.ok?" ok":" err");if(r.ok){m.textContent="Saved ("+r.n+")";toast("Marks saved");refresh()}else m.textContent=r.msg||"Could not save. Please try again."}
+async function saveA(b){const rows=$$("[data-a]").map(e=>({sid:e.dataset.a,st:e.value}));const m=$("#sa");m.textContent="";busy(b,true,"Saving…");const r=await call("save",{t:T,kind:"att",id:AT,rows});busy(b,false);
+ m.className="msg"+(r.ok?" ok":" err");if(r.ok){m.textContent="Saved ("+r.n+")";toast("Attendance saved");refresh()}else m.textContent=r.msg||"Could not save. Please try again."}
+async function cp(e){e.preventDefault();const o=$("#op").value,n=$("#np").value,c=$("#cn").value,m=$("#cm");m.className="msg err";m.textContent="";
+ if(n.length<8){m.textContent="Your new password needs at least 8 characters.";return}if(n!==c){m.textContent="The new passwords do not match.";return}if(n===o){m.textContent="Please choose a password that is different from your current one.";return}
+ const b=$("#cb");busy(b,true,"Saving…");const r=await call("chpw",{t:T,op:o,np:n});busy(b,false);
+ if(r.ok){e.target.reset();$$(".eye").forEach(x=>{const i=x.parentElement.querySelector("input");i.type="password";x.querySelector("use").setAttribute("href","#i-eye")});m.className="msg ok";m.textContent="Your password was changed. Use it the next time you sign in.";toast("Password changed")}
+ else m.textContent=r.msg||"Could not change your password. Please try again."}
+const V={
+home:()=>{const s=P.sessions[0];return`<h2 style="margin-top:12px">${greet()}, ${esc(P.user.name.split(" ")[0])}</h2><div class="card next" style="margin-top:14px">${s?`<small>NEXT LESSON</small><h3>${esc(s.title)}</h3><p>${esc(fmt(s))} · your local time</p><p>${esc(s.topic)}</p>${join(s)}`:"<h3>No upcoming lessons yet</h3><p>New lessons will appear here.</p>"}</div>${todo()}<h3>Announcements</h3>${list(P.ann.map(a=>`<b>${esc(a.Title)}</b><p>${esc(a.Message)}</p><small>${esc(a.Date)}</small>`),"No announcements right now.")}`},
+lessons:()=>`<h2 style="margin-top:12px">Upcoming lessons</h2><p class="sub" style="margin-bottom:14px">Times are shown in your local time (${esc(Intl.DateTimeFormat().resolvedOptions().timeZone)}).</p>`+list(P.sessions.map(s=>`<b>${esc(s.title)}</b> <span class="pill">${esc(s.tutor)}</span><p>${esc(fmt(s))}${s.topic?" · "+esc(s.topic):""}</p>${join(s)}`),"No upcoming lessons yet.")+`<h3>Past lessons</h3>`+list(P.past.map(s=>`<b>${esc(s.title)}</b><p>${esc(s.date)}${s.topic?" · "+esc(s.topic):""}</p>${s.notes?`<p>Notes: ${esc(s.notes)}</p>`:""}`),"Past lessons and notes will appear here."),
+learn:()=>`<h2 style="margin-top:12px">Learning</h2><h3>Tutor notes</h3>`+list(P.prog.map(p=>`<b>${esc(p.Subject)} – ${esc(p.Topic)}</b> ${p.Score?`<span class="pill">${esc(p.Score)}</span>`:""}<p>${esc(p.Comment)}</p><small>${esc(p.Date)} · ${esc(p.Student)}</small>`),"Notes from tutors will appear here.")+(on("ShowAttendance")?`<h3>Attendance</h3>`+P.rate.map(x=>`<p style="margin-bottom:8px"><b>${esc(x.name)}</b>: <span class="pill ${x.pct>=80?"Present":"Absent"}">${x.pct}% attended</span></p>`).join("")+list(P.att.map(a=>`<span class="pill ${esc(a.Status)}">${esc(a.Status)}</span> ${esc(a.Date)} · ${esc(a.Student)}<p>${esc(a.Note)}</p>`),"No attendance records yet."):"")+`<h3>Homework &amp; resources</h3>`+(P.hw?`<p><a class="btn g sm" href="${safe(P.hw)}" target="_blank" rel="noopener">Submit homework</a></p><br>`:"")+list(P.res.map(r=>`<a href="${safe(r.Link)}" target="_blank" rel="noopener"><b>${esc(r.Title)}</b></a> <span class="pill">${esc(r.Type)}</span><p>${esc(r.Date)}</p>`),"No resources yet."),
+fees:()=>{const due=P.pay.filter(p=>p.Status!="Paid").reduce((s,p)=>s+(parseFloat(p.Amount)||0),0);return`<h2 style="margin-top:12px">Fees</h2><div class="card" style="margin:14px 0"><small>Balance to pay</small><b style="font-size:2rem;display:block">${esc(P.cur)}${due}</b></div>${P.payinfo?`<div class="card" style="margin-bottom:14px"><b>How to pay</b><p style="white-space:pre-line">${esc(P.payinfo)}</p></div>`:""}`+list(P.pay.map(p=>`<b>${esc(p.Description)}</b> <span class="pill ${esc(p.Status)}">${esc(p.Status)}</span><p>${esc(P.cur)}${esc(p.Amount)} · due ${esc(p.DueDate)} · ${esc(p.Student)}</p>${p.PayLink&&p.Status!="Paid"?`<a class="btn g sm" style="margin-top:8px" href="${safe(p.PayLink)}" target="_blank" rel="noopener">Pay now</a>`:""}`),"No payment records yet.")},
+results:()=>`<h2 style="margin-top:12px">Results</h2>${todo()}<h3>Marks &amp; feedback</h3>`+list(P.results.map(rline),"Marks will appear here once your tutor has marked your work.")+(on("ShowReportCard")&&P.results.length?`<br><button class="btn" onclick="go('report')">View report card</button>`:""),
+report:()=>{const ids=[...new Set(P.results.map(r=>r.student))];RS=ids.includes(RS)?RS:ids[0];const terms=[...new Set(P.results.filter(r=>r.student==RS).map(r=>r.term||"All"))];RT=terms.includes(RT)?RT:terms[0];
+ const rs=P.results.filter(r=>r.student==RS&&(r.term||"All")==RT),subs=[...new Set(rs.map(r=>r.subject))],o=avg(rs),cm=P.rc.find(c=>c.StudentID==RS&&c.Term==RT),at=(P.rate.find(x=>x.id==RS)||{}).pct;
+ return`<div class="tool" style="margin-top:12px"><button class="btn o sm" onclick="go('results')">Back</button><select aria-label="Student" onchange="RS=this.value;go('report',1)">${ids.map(i=>`<option value="${esc(i)}" ${i==RS?"selected":""}>${esc((P.results.find(r=>r.student==i)||{}).name)}</option>`).join("")}</select><select aria-label="Term" onchange="RT=this.value;go('report',1)">${terms.map(t=>`<option ${t==RT?"selected":""}>${esc(t)}</option>`).join("")}</select><button class="btn g sm" onclick="print()">Print / Save as PDF</button></div><div id="rc" class="card"><h2>${esc(S.name)}</h2><p class="sub">Progress report · ${esc(RT)}</p><h3>${esc((rs[0]||{}).name)}</h3>`+subs.map(s=>{const x=rs.filter(r=>r.subject==s),a=avg(x);return`<h3>${esc(s)}${a!==null?" – "+a+"% ("+gr(a)+")":""}</h3>`+list(x.map(r=>`<b>${esc(r.title)}</b>: ${esc(r.marks)}${r.max?"/"+esc(r.max):""}${r.pct!==null?" ("+r.pct+"%)":""} ${esc(r.grade)}${r.fb?`<p>${esc(r.fb)}</p>`:""}`),"")}).join("")+`<h3>Overall: ${o!==null?o+"% · Grade "+gr(o):"–"}</h3>${at!==undefined?`<p>Attendance: ${at}%</p>`:""}${cm?`<p><b>Tutor comment:</b> ${esc(cm.Comment)}</p>`:""}</div>`},
+mark:()=>{const m=P.mark||[],a=P.attl||[];MA=m.some(x=>x.id==MA)?MA:(m[0]||{}).id;AT=a.some(x=>x.id==AT)?AT:(a[0]||{}).id;const A=m.find(x=>x.id==MA),Z=a.find(x=>x.id==AT);
+ return`<h2 style="margin-top:12px">Mark work</h2>`+(A?`<select aria-label="Choose work" onchange="MA=this.value;go('mark',1)">${m.map(x=>`<option value="${esc(x.id)}" ${x.id==MA?"selected":""}>${esc(x.title)}</option>`).join("")}</select><p class="sub" style="margin:8px 0 12px">${A.max?"Out of "+esc(A.max)+".":"No numeric mark: use grade and feedback."} Leave a row empty to skip it. Status Draft keeps it hidden from families.</p>`+list(A.rows.map(r=>`<b>${esc(r.name)}</b><div class="gr"><input aria-label="Marks" data-k="marks" data-s="${esc(r.sid)}" placeholder="Marks" inputmode="decimal" value="${esc(r.marks)}"><input aria-label="Grade" data-k="grade" data-s="${esc(r.sid)}" placeholder="Grade (optional)" value="${esc(r.grade)}"><select aria-label="Status" data-k="st" data-s="${esc(r.sid)}">${["Marked","Draft","Late","Missing","Excused"].map(o=>`<option ${o==r.st?"selected":""}>${o}</option>`).join("")}</select></div><input aria-label="Feedback" data-k="fb" data-s="${esc(r.sid)}" placeholder="Feedback comment" style="margin-top:8px" value="${esc(r.fb)}">`),"No students enrolled in this class.")+`<div style="margin-top:14px"><button class="btn g" onclick="saveM(this)"><span class="sp"></span><span class="bt">Save marks</span></button><div id="sm" class="msg" role="status"></div></div>`:`<p class="sub">No assessments yet. Ask the academy to add one.</p>`)+`<h2 style="margin-top:36px">Take attendance</h2>`+(Z?`<select aria-label="Choose lesson" style="margin:10px 0" onchange="AT=this.value;go('mark',1)">${a.map(x=>`<option value="${esc(x.id)}" ${x.id==AT?"selected":""}>${esc(x.title)}</option>`).join("")}</select>`+list(Z.rows.map(r=>`<b>${esc(r.name)}</b><select aria-label="Attendance" data-a="${esc(r.sid)}" style="margin-top:8px">${["","Present","Absent","Late","Excused"].map(o=>`<option ${o==r.st?"selected":""}>${o}</option>`).join("")}</select>`),"No students enrolled in this class.")+`<div style="margin-top:14px"><button class="btn g" onclick="saveA(this)"><span class="sp"></span><span class="bt">Save attendance</span></button><div id="sa" class="msg" role="status"></div></div>`:`<p class="sub">No past lessons yet.</p>`)},
+account:()=>`<h2 style="margin-top:12px">My account</h2><p class="sub">${esc(P.user.name)} · ${esc(P.user.role)}</p><div class="card" style="margin-top:14px;max-width:440px"><h3 style="margin-top:0">Change password</h3><form onsubmit="cp(event)" novalidate>${pwf("op","Current password","current-password")}${pwf("np","New password (8 or more characters)","new-password")}${pwf("cn","Repeat new password","new-password")}<div id="cm" class="msg" role="status" aria-live="polite"></div><button id="cb" class="btn g w" style="margin-top:6px"><span class="sp"></span><span class="bt">Save new password</span></button></form></div><p class="sub" style="margin-top:16px">Need help? <a class="wa" data-m="help" target="_blank" rel="noopener"><b>Message us on WhatsApp</b></a></p>`,
+people:()=>`<h2 style="margin-top:12px">Students</h2><br>`+list(P.students.map(s=>`<b>${esc(s.name)}</b> <span class="pill">${esc(s.id)}</span>`),"No students enrolled yet."),
+admin:()=>{const s=P.stats;return`<h2 style="margin-top:12px">Admin</h2><div class="stats" style="margin:14px 0">${[["Students",s.students],["Staff",s.staff],["Parents",s.parents],["New enquiries",s.enquiries],["Fees unpaid",P.cur+s.due]].map(x=>`<div class="card"><b>${esc(x[1])}</b>${x[0]}</div>`).join("")}</div><a class="btn g" href="${safe(P.sheet)}" target="_blank" rel="noopener">Open Google Sheet to edit everything</a><p class="sub" style="margin-top:14px">Add users, lessons, fees and announcements in the sheet. The portal updates instantly.</p>`}};
+/* boot: paint instantly, then quietly refresh settings (also warms the server) */
+paintS();
+if(T)startApp(false);else showView("lg");
+call("site").then(r=>{if(r&&r.ok&&r.cfg){const c=r.cfg;S.name=c.SiteName||S.name;S.wa=c.WhatsApp||S.wa;S.cfg={};["Banner","PrivacyText","PrimaryColor","AccentColor","ShowFees","ShowResults","ShowReportCard","ShowAttendance"].forEach(k=>{if(c[k]!==undefined)S.cfg[k]=c[k]});store.set("axs",JSON.stringify({name:S.name,wa:S.wa,cfg:S.cfg}));paintS();if(P)go(tab,true)}});
+</script></body></html>
